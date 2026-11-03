@@ -10,22 +10,23 @@ Master's research project by **Adar Rubin** · [Personal GitHub](https://github.
 
 I built two vision-conditioned Diffusion Policies for robotic manipulation and studied how they behave when the visual input changes. The project covers demonstration processing, synthetic Events generation, paired model training, closed-loop simulation, evidence auditing and statistical reporting.
 
-**Main finding:** RGB performs better in normal lighting. Under fixed digital darkening, the Events policy retains its performance and outperforms RGB. This is a controlled simulator result with synthetic noiseless Events, not a physical low-light camera benchmark.
+**What we found:** the RGB policy performed better in the normal Lift setting, while Events had an advantage under the tested digital darkening. A separate spatial out-of-distribution (OOD) study found substantially lower success for Events as the cube was moved away from the training region. These are simulator results using synthetic Events, not measurements from physical event cameras.
 
-[**Read the six-page progress report**](docs/Adar_Rubin_DiffusionPolicy_Progress_Report_2026-10-16.pdf) · [**Watch the complete 0.5x demonstration**](assets/DiffusionPolicy_RGB_Events_Examples_0p5x.mp4) · [**Inspect the results**](results/tables/groups.csv) · [**CPU analysis notebook**](notebooks/09_Final_Analysis_and_Report.ipynb)
+[**Watch lighting and color examples (2:22)**](assets/research_gallery/lighting_and_color_full.mp4) · [**Watch spatial OOD examples (10:20)**](assets/research_gallery/spatial_ood_batch1_full.mp4) · [**Architecture**](#architecture) · [**Results**](#results-across-the-locked-600-episodes)
 
-## Watch the robot and its visual inputs
+## See RGB and Events in action
 
-[![RGB and Events demonstration](assets/preview.gif)](assets/DiffusionPolicy_RGB_Events_Examples_0p5x.mp4)
+The animations are short excerpts from recorded simulations; follow the video links for full selected episodes, including successes and failures. Each panel shows the **external observer view on the left**, with the **policy’s external camera and wrist camera on the right**. RGB panels show images; Events panels visualize positive, negative and time-surface channels. Videos play at 0.5× simulated time.
 
-The animated preview is an excerpt. The linked **complete video** chains eight full episodes at **0.5x simulated-time playback**, including an RGB failure under darkening. Examples were fixed before outcomes: training seed 42, reset seeds 1000/1001 and noise seeds 4000/4001, both modalities and both lighting conditions.
+<table>
+<tr><th>Condition</th><th>RGB</th><th>Events</th></tr>
+<tr><td>Normal</td><td><img src="assets/research_gallery/normal_rgb.gif" alt="RGB, normal condition" width="480"></td><td><img src="assets/research_gallery/normal_events.gif" alt="Events, normal condition" width="480"></td></tr>
+<tr><td>Digital darkening</td><td><img src="assets/research_gallery/dark_rgb.gif" alt="RGB, digital darkening" width="480"></td><td><img src="assets/research_gallery/dark_events.gif" alt="Events, digital darkening" width="480"></td></tr>
+<tr><td>Bold blue / yellow appearance</td><td><img src="assets/research_gallery/color_rgb.gif" alt="RGB, blue and yellow appearance" width="480"></td><td><img src="assets/research_gallery/color_events.gif" alt="Events, blue and yellow appearance" width="480"></td></tr>
+<tr><td>Spatial OOD: cube 12–18 cm from the reference center</td><td><img src="assets/research_gallery/spatial_rgb.gif" alt="RGB, extreme cube position" width="480"></td><td><img src="assets/research_gallery/spatial_events.gif" alt="Events, extreme cube position" width="480"></td></tr>
+</table>
 
-- **Left half:** external simulator observer view of the recorded robot trajectory.
-- **Right top:** fixed agentview camera input.
-- **Right bottom:** wrist camera input.
-- RGB panels show color; Events panels visualize the three Events channels. They are cached current center76 crops before normalization, enlarged into lossy MP4. The policy also uses the previous observation and robot state.
-
-The video illustrates behavior; its eight clips do not estimate aggregate success. See [video provenance](assets/video_manifest.json).
+The animations show selected excerpts, not aggregate performance. The lighting/color video is an illustrative selection made after outcomes; the OOD video shows preselected batch-one examples and is not the complete 1,500-trial study. Examples and their file hashes are documented in [gallery provenance](assets/research_gallery/PROVENANCE.md).
 
 ## Results across the locked 600 episodes
 
@@ -40,13 +41,31 @@ RGB drops 40 percentage points under darkening; Events changes by +2 points. Dar
 
 **Metric:** cube height above the table exceeds 0.04 m for 10 consecutive 20 Hz control steps. Evaluation horizon: 300 steps. All 12 groups are reported; no final-seed tuning or successful-seed substitution.
 
+## Spatial OOD: moving the initial cube
+
+A separate study evaluated **1,500 episodes** across five bands of initial cube XY displacement, two modalities and three fixed training-seed pairs. Each band has 150 episodes per modality, using 50 shared reset groups. The bands use L-infinity distance: the largest absolute XY offset from the reference center.
+
+| Cube displacement | RGB sustained success | Events sustained success |
+|---|---:|---:|
+| 0–3 cm | 150/150 · 100.0% | 107/150 · 71.3% |
+| 3–6 cm | 148/150 · 98.7% | 78/150 · 52.0% |
+| 6–9 cm | 134/150 · 89.3% | 32/150 · 21.3% |
+| 9–12 cm | 82/150 · 54.7% | 1/150 · 0.7% |
+| 12–18 cm | 27/150 · 18.0% | 1/150 · 0.7% |
+
+The Events policy declines sharply; RGB also declines in the wider bands. These rates are conditional on the three fixed training pairs and shared resets, not 150 independently trained models. Initial observation and camera-visibility analyses suggest possible information limitations but do not establish a causal explanation. [Machine-readable results and conditional intervals](results/spatial_ood_summary.json).
+
+## Bold-color appearance study
+
+In a separate prospective 300-episode color-family study, RGB succeeded in 68/150 episodes and Events in 84/150 across a fixed mix of green–magenta, blue–yellow and orange–blue appearances. Per-palette results were 23/51 vs 26/51, 27/51 vs 40/51 and 18/48 vs 18/48, respectively (RGB vs Events). These are separate conditions and are not pooled with the lighting or spatial studies.
+
 ## Training budget and learning curves
 
 ![Recorded validation learning curves](results/training/validation_learning_curves.png)
 
 The final policies were compared under an equal **4500 optimizer-update budget**, equivalent to about **38.6 passes through the training windows**. An audit of all six archived training histories found that every model still achieved its best observed validation loss at the final update. The last 500 updates reduced validation epsilon-MSE by **0.465%–0.714%**. Improvement slowed, but these logs do **not** establish convergence or that further training would be useless. Validation loss is not a curve of robot success.
 
-See the [training-budget review](docs/TRAINING_BUDGET_REVIEW.md), [six-run summary](results/training/training_budget_summary.csv) and [source audit](results/training/TRAINING_HISTORY_AUDIT.json). This read-only CPU audit adds no training, rollouts or GPU use. A small paired development study of additional training is a proposed next step; all original final models and results remain frozen.
+See the [training-budget review](docs/TRAINING_BUDGET_REVIEW.md), [six-run summary](results/training/training_budget_summary.csv) and [source audit](results/training/TRAINING_HISTORY_AUDIT.json). This read-only CPU audit adds no training, rollouts or GPU use. A separate matched seed-42 continuation and development screen were later completed; they do not alter the original final models or the locked 600 results.
 
 To regenerate the figures from the included logs:
 
@@ -122,18 +141,11 @@ The original legacy D50 base YAML is intentionally not presented as the final D2
 
 ## Progress and next questions
 
-| Milestone from the initial supervisor conversation | Status |
-|---|---|
-| Sketch by 25 October 2026 | **✓ Exceeded in implementation scope:** working RGB/Events policies and final 600 |
-| Working model and results by early December | **✓ Achieved for the present Lift setup** |
-| Written report in mid December | Progress report available; final academic scope/format to confirm |
-| Paper ready in early January and completion during January | Planned; exact requirements subject to supervisor review |
-
-Next directions are **small feasibility screens**, not completed results: one additional robustness scenario and a slightly more complex manipulation task such as Can. Wider object/robot initialization distributions remain a reserve direction. New studies require separate untouched seeds, explicit sensor assumptions and a compute-budget gate. No positive outcome is promised, and negative screens will remain in the record.
+The locked lighting study, prospective color-family study and spatial OOD study are complete. A four-page short paper is in preparation. The spatial OOD mechanism remains an open research question; the exploratory analyses are not proof of causation. A more complex manipulation task such as Can is a possible future extension, not a completed result.
 
 ## Scientific scope
 
-Current evidence is limited to RoboMimic Lift, a fixed scene, the standard reset region, three training replications per modality and synthetic noiseless V2E under digitalgain 0.25. It does not establish physical Events-camera performance, a universal advantage for Events, or successful generalization to another task. Checkpoint identities are recorded; this public release is not a fresh audit of the original weight tensors or a complete Drive backup.
+Current evidence is limited to simulated RoboMimic Lift, three fixed training replications per modality, the documented spatial and appearance settings, and synthetic noiseless V2E. The digital-darkening comparison uses gain 0.25. It does not establish physical Events-camera performance, a universal advantage for Events, or successful generalization to another task. Checkpoint identities are recorded; this public release is not a fresh audit of the original weight tensors or a complete Drive backup.
 
 ## References and acknowledgments
 

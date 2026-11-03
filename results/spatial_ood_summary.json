@@ -1,0 +1,161 @@
+{
+  "status": "VALIDATED_1500",
+  "bootstrap": "4000 shared reset groups jointly resampled across all bands and fixed models, seed 98889; pointwise conditional 95% intervals",
+  "results": [
+    {
+      "level": "id_0_3cm",
+      "rgb_success": 150,
+      "events_success": 107,
+      "total": 150,
+      "delta_pp": -28.666666666666668,
+      "ci95_pp": [
+        -38.666666666666664,
+        -18.666666666666668
+      ],
+      "per_pair": [
+        {
+          "seed": 42,
+          "rgb": 50,
+          "events": 36,
+          "n": 50
+        },
+        {
+          "seed": 43,
+          "rgb": 50,
+          "events": 34,
+          "n": 50
+        },
+        {
+          "seed": 44,
+          "rgb": 50,
+          "events": 37,
+          "n": 50
+        }
+      ]
+    },
+    {
+      "level": "ood_3_6cm",
+      "rgb_success": 148,
+      "events_success": 78,
+      "total": 150,
+      "delta_pp": -46.666666666666664,
+      "ci95_pp": [
+        -57.99999999999999,
+        -35.333333333333336
+      ],
+      "per_pair": [
+        {
+          "seed": 42,
+          "rgb": 50,
+          "events": 27,
+          "n": 50
+        },
+        {
+          "seed": 43,
+          "rgb": 49,
+          "events": 27,
+          "n": 50
+        },
+        {
+          "seed": 44,
+          "rgb": 49,
+          "events": 24,
+          "n": 50
+        }
+      ]
+    },
+    {
+      "level": "ood_6_9cm",
+      "rgb_success": 134,
+      "events_success": 32,
+      "total": 150,
+      "delta_pp": -68.0,
+      "ci95_pp": [
+        -78.0,
+        -57.333333333333336
+      ],
+      "per_pair": [
+        {
+          "seed": 42,
+          "rgb": 45,
+          "events": 11,
+          "n": 50
+        },
+        {
+          "seed": 43,
+          "rgb": 44,
+          "events": 10,
+          "n": 50
+        },
+        {
+          "seed": 44,
+          "rgb": 45,
+          "events": 11,
+          "n": 50
+        }
+      ]
+    },
+    {
+      "level": "ood_9_12cm",
+      "rgb_success": 82,
+      "events_success": 1,
+      "total": 150,
+      "delta_pp": -54.0,
+      "ci95_pp": [
+        -64.66666666666666,
+        -43.333333333333336
+      ],
+      "per_pair": [
+        {
+          "seed": 42,
+          "rgb": 24,
+          "events": 1,
+          "n": 50
+        },
+        {
+          "seed": 43,
+          "rgb": 28,
+          "events": 0,
+          "n": 50
+        },
+        {
+          "seed": 44,
+          "rgb": 30,
+          "events": 0,
+          "n": 50
+        }
+      ]
+    },
+    {
+      "level": "ood_12_18cm",
+      "rgb_success": 27,
+      "events_success": 1,
+      "total": 150,
+      "delta_pp": -17.333333333333336,
+      "ci95_pp": [
+        -26.0,
+        -9.333333333333334
+      ],
+      "per_pair": [
+        {
+          "seed": 42,
+          "rgb": 10,
+          "events": 1,
+          "n": 50
+        },
+        {
+          "seed": 43,
+          "rgb": 10,
+          "events": 0,
+          "n": 50
+        },
+        {
+          "seed": 44,
+          "rgb": 7,
+          "events": 0,
+          "n": 50
+        }
+      ]
+    }
+  ]
+}
