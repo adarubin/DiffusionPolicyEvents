@@ -43,11 +43,12 @@ after a failed guarded read, and offline/online window-history parity:
 ```bash
 pip install numpy
 python -m unittest discover -s experiments/source_reference/jitter_20261116 -p test_camera_jitter.py
-python -m unittest discover -s experiments/source_reference/window100_20261123 -p 'test_*.py'
-python -m unittest discover -s experiments/source_reference/window200_20261125 -p test_history200.py
+python -m unittest discover -s tests -p 'test_*.py'
 ```
 
 These tests do not replace native rendering, model-quality or external archive audits.
+Historical test files inside the source reference may require external recorded
+fixtures; the commands above use only self-contained synthetic fixtures.
 
 ## Metric and paired design
 

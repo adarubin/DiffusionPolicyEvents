@@ -13,8 +13,8 @@
     },
     {
       "path": ".github/workflows/validate-research.yml",
-      "bytes": 806,
-      "sha256": "1cdf3065b8b4c5d05a0fdecd12abd1360b2c9104a8287cbaa41504941a788e4f"
+      "bytes": 650,
+      "sha256": "33f414692e48753464e8582d95ee9f89a8e5747d513433cebee8658c32db804e"
     },
     {
       "path": "AGENTS.md",
@@ -78,8 +78,8 @@
     },
     {
       "path": "docs/EVIDENCE_AND_REPRODUCIBILITY.md",
-      "bytes": 5295,
-      "sha256": "6f1dad4a68986d3b1bfdda4d26860b17cfa6197f33211e813445ffc2bb077dc1"
+      "bytes": 5305,
+      "sha256": "3f59197a6840013cde688d2818eba4979ecd6ac8709e19b4b6fc5711dfa9e012"
     },
     {
       "path": "docs/RESEARCH_EVOLUTION.md",
@@ -865,6 +865,11 @@
       "path": "scripts/validate_research_release.py",
       "bytes": 3787,
       "sha256": "d31561ade1e1f6559e37f9dea993a455738a72a1842d807b4d92dd1e3090431c"
+    },
+    {
+      "path": "tests/test_sensor_contracts.py",
+      "bytes": 2399,
+      "sha256": "8d33f39f3787c69e0aa4e16fda4aad844b65ddab8eeaf2536b1da5d60c4896d9"
     }
   ],
   "prior_media_preserved_count": 17,
