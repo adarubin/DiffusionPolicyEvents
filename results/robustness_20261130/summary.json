@@ -1,0 +1,80 @@
+{
+  "as_of": "2026-11-30",
+  "metric": "sustained task success, not image classification accuracy",
+  "conditions": [
+    {
+      "arm": "rgb_original",
+      "label": "RGB reference",
+      "successes": 541,
+      "trials": 750
+    },
+    {
+      "arm": "events_original",
+      "label": "Events baseline",
+      "successes": 219,
+      "trials": 750
+    },
+    {
+      "arm": "events_test_jitter",
+      "label": "Events + test-time jitter",
+      "successes": 265,
+      "trials": 750
+    },
+    {
+      "arm": "events_stage4_50",
+      "label": "Events 50ms + jitter",
+      "successes": 270,
+      "trials": 750
+    },
+    {
+      "arm": "events_stage4_100",
+      "label": "Events 100ms + jitter",
+      "successes": 284,
+      "trials": 750
+    },
+    {
+      "arm": "events_stage4_200",
+      "label": "Events 200ms + jitter",
+      "successes": 289,
+      "trials": 750
+    },
+    {
+      "arm": "events_full_50",
+      "label": "Events Full ResNet18 50ms + jitter",
+      "successes": 359,
+      "trials": 750
+    },
+    {
+      "arm": "events_full_200",
+      "label": "Events Full ResNet18 200ms + jitter",
+      "successes": 358,
+      "trials": 750
+    }
+  ],
+  "continuation": {
+    "seed": 42,
+    "trials_per_checkpoint": 250,
+    "step4500": 122,
+    "step7500": 144,
+    "rgb_original": 179,
+    "step10000_status": "RUNNING_NO_FINAL_RESULT",
+    "step7500_gained": 35,
+    "step7500_lost": 13,
+    "checkpoint_selection": "fixed endpoints, not validation-best",
+    "audit": "250 unique durable stdout rows reconciled with report; independent complete archive audit pending"
+  },
+  "evidence": {
+    "original_spatial": "Previously independently validated1500; original study unchanged",
+    "windows": "All2250 CSV identities/counts/frozen assignments reconciled; one250 complete ZIP audit, not all archives",
+    "full50": "750 paired assignments/report counts reconciled; not a claim of all payloads independently audited",
+    "full200": "750 aggregate report counts reconciled; final500 ZIP independent audit pending"
+  },
+  "limits": [
+    "Simulation and synthetic noiseless V2E; no physical event-camera validation",
+    "50 shared reset groups across five bands and three fixed training seeds, not750 independent models",
+    "Previously exposed cases used for exploratory development; no new untouched holdout claim",
+    "Jitter changes scene-wide event evidence; cube-mediated causal improvement not isolated",
+    "RGB baseline uses Stage4 and no jitter; optimized Events uses full encoder and jitter",
+    "Encoder and diffusion-policy weights both update during continuation; not encoder-only causal proof"
+  ]
+}

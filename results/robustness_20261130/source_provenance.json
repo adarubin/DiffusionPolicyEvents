@@ -1,0 +1,49 @@
+{
+  "source_files": [
+    {
+      "workspace_relative": "deliverables/final_results_20261127/RESULTS_AND_VERIFICATION.json",
+      "sha256": "36e09661bd1c66f1b5c7ff5f14181dd8c9e6187045948a406c3bb14ebd09c9ed"
+    },
+    {
+      "workspace_relative": "_codex_intake/window200_20261125/RESULT_ALL_WINDOWS750_20261127.json",
+      "sha256": "6f581d2518cbaf6be6a2d2e3369f80a872bcd06ec908fd220f52c50859603bab"
+    },
+    {
+      "workspace_relative": "_codex_intake/fullfinetune_20261127/audit/paired2250.csv",
+      "sha256": "b2bed983bb14f5425bbebc281f97c66da132020ed97f58965697697a386c7e77"
+    },
+    {
+      "workspace_relative": "_codex_intake/fullfinetune_20261127/audit/AUDIT_RESULT.json",
+      "sha256": "4801744221a115d6716becab350fdacb251dc36bec72d73caef3aead067a0d05"
+    },
+    {
+      "workspace_relative": "deliverables/fullresnet750_results_20261128/FULLRESNET750_RESULT.json",
+      "sha256": "c8ab7d366bbbc15b9aaa79259af31ba16f45329fdf07badbdc7e501e92db46f3"
+    },
+    {
+      "workspace_relative": "deliverables/fullresnet750_results_20261128/FULLRESNET750_PAIRED_CASES.csv",
+      "sha256": "0459c42943ee9b49a4c06fb69011e7bdde992e593e1bff63ca644435a4fa90b8"
+    },
+    {
+      "workspace_relative": "deliverables/fullresnet200_final750_20261129/RESULT.json",
+      "sha256": "b0b3793781541d517bb59052afdb9d29b11f0d6b56b0cb5f996b167ac34aeadc"
+    },
+    {
+      "workspace_relative": "deliverables/fullresnet200_final750_20261129/FINAL_ARTIFACT_AUDIT.json",
+      "sha256": "77ef68a1fb3aac5a660ed293f7d063b4db86d25882976c6201798dd676925256"
+    },
+    {
+      "workspace_relative": "deliverables/full50_7500_results_20261130/RESULT_7500.json",
+      "sha256": "92cb26b27afb15e493da337e5bef298cdc6bf11d46dc8877f4df201fd045ef93"
+    },
+    {
+      "workspace_relative": "deliverables/full50_7500_results_20261130/COMPARISON_250.csv",
+      "sha256": "de8b5b8e0d4d109088280ba9d244ed9e1a324ae5122707a7a02651681789d965"
+    },
+    {
+      "workspace_relative": "deliverables/full50_7500_results_20261130/MATCHED_EVENTS_CASES_250.csv",
+      "sha256": "fac32b7881bdb1ab7e5016f32ddcd7dcc48ad48e563df34b88eb1e527aec9474"
+    }
+  ],
+  "note": "Source paths describe the private working archive; only selected sanitized scientific outputs are published. No external archive audit is implied."
+}

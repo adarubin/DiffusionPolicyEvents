@@ -1,0 +1,7 @@
+band,n,rgb_original_success,rgb_pct,events4500_success,events4500_pct,events7500_success,events7500_pct,delta7500_vs4500_pp,events7500_vs_rgb_pp,gained,lost
+id_0_3cm,50,50,100,48,96,49,98,2,-2,2,1
+ood_3_6cm,50,50,100,37,74,43,86,12,-14,8,2
+ood_6_9cm,50,45,90,24,48,30,60,12,-30,11,5
+ood_9_12cm,50,24,48,11,22,17,34,12,-14,11,5
+ood_12_18cm,50,10,20,2,4,5,10,6,-10,3,0
+Total,250,179,71.6,122,48.8,144,57.6,8.8,-14.0,35,13

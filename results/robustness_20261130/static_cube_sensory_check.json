@@ -1,0 +1,45 @@
+{
+  "scope": "exploratory, one static scene, no policy scoring; post-hoc approximate colour-derived rectangle includes context",
+  "source_sha256": "79c628e98e44e8fab6186779642841fcb3f73d03271f73abd16b27d2eefd1044",
+  "duration_seconds": 0.4,
+  "frame_count": 81,
+  "image_size": [
+    84,
+    84
+  ],
+  "cube_red_bbox_xyxy_inclusive": [
+    25,
+    31,
+    34,
+    40
+  ],
+  "cube_region_xyxy_exclusive": [
+    23,
+    29,
+    37,
+    43
+  ],
+  "control_region_xyxy_exclusive": [
+    55,
+    29,
+    69,
+    43
+  ],
+  "note": "Regions include cube/background; cannot attribute events to cube directly; static single scene cannot establish success impact. Control selected on table post hoc, not matched activity.",
+  "jitter_total": 9905,
+  "events_cube_roi_jitter": 1182,
+  "events_control_jitter": 0,
+  "events_cube_roi_no_jitter": 0,
+  "active_pixels_cube_roi_jitter": 74,
+  "active_pixels_control_jitter": 0,
+  "cube_roi_events_by_50ms": [
+    124,
+    177,
+    128,
+    169,
+    118,
+    176,
+    122,
+    168
+  ]
+}

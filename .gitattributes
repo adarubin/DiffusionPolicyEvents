@@ -3,3 +3,5 @@
 *.gif binary
 *.png binary
 *.pdf binary
+# Immutable implementation snapshots retain original source whitespace for hash gates.
+experiments/source_reference/** -whitespace
